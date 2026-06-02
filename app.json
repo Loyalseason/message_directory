@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "messagedirectory",
-    "slug": "messagedirectory",
+    "name": "message_directory",
+    "slug": "message_directory",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

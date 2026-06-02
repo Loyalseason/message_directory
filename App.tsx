@@ -1,20 +1,12 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Directory } from './src/models/DirectoryModel';
+import DirectoryListView from './src/views/DirectoryListView';
+import MessageListView from './src/views/MessageListView';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [selected, setSelected] = useState<Directory | null>(null);
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  return selected
+    ? <MessageListView directory={selected} onBack={() => setSelected(null)} />
+    : <DirectoryListView onSelect={setSelected} />;
+}
